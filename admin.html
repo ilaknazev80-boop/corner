@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#06112a">
+<title>Админ — СШ Глазовского района</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header><div class="header-inner">
+<a href="index.html" class="logo"><i class="fa-solid fa-person-skiing"></i><span>Спортивная школа<small>Глазовский район</small></span></a>
+<button class="menu-btn" id="menuBtn" aria-label="Меню"><i class="fa-solid fa-bars"></i></button>
+<nav class="nav" id="nav"><a href="index.html">Главная</a><a href="news.html">Новости</a><a href="rating.html">Рейтинг</a><a href="index.html#contacts">Контакты</a></nav>
+</div></header>
+<main>
+<section class="page"><div class="container"><div class="section-head"><h2>Загрузка протокола</h2><p>Только для администратора.</p></div>
+<div class="form" id="login"><input type="password" id="code" placeholder="Код администратора" autocomplete="current-password"><button class="btn btn-bib" id="enter">Войти</button></div>
+<div id="work" hidden>
+<div class="form"><input type="file" id="file" accept="image/*,.pdf,.xlsx,.xls,.csv,.docx,.txt"><button class="btn btn-bib" id="recognize">Найти наших спортсменов</button><button class="btn btn-ghost" id="logout">Забыть код на этом устройстве</button></div>
+</div>
+<div class="status" id="status" role="status"></div>
+<div id="preview" hidden>
+<div class="form"><input id="compName" placeholder="Название соревнования"><input id="compDate" type="date" aria-label="Дата соревнования"></div>
+<p class="muted">Проверьте каждую строку по протоколу. Опубликуются только отмеченные.</p>
+<div class="table-wrap"><table><thead><tr><th>✓</th><th>ФИО</th><th>Группа</th><th>Место</th><th>Результат</th><th>Организация</th><th>Тренер</th></tr></thead><tbody id="rows"></tbody></table></div>
+<button class="btn btn-bib" id="publish">Опубликовать в рейтинг</button></div>
+<div id="list"></div></div></section>
+</main>
+<footer><div class="container footer-inner"><div><strong>СШ Глазовского района</strong><br>Удмуртская Республика</div><a href="admin.html" class="to-top">Для администратора</a></div></footer>
+<script src="js/common.js"></script>
+<script src="js/config.js"></script>
+<script src="js/crypto.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

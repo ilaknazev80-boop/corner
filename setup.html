@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#06112a">
+<title>Настройка — СШ Глазовского района</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header><div class="header-inner">
+<a href="index.html" class="logo"><i class="fa-solid fa-person-skiing"></i><span>Спортивная школа<small>Глазовский район</small></span></a>
+<button class="menu-btn" id="menuBtn" aria-label="Меню"><i class="fa-solid fa-bars"></i></button>
+<nav class="nav" id="nav"><a href="index.html">Главная</a><a href="news.html">Новости</a><a href="rating.html">Рейтинг</a><a href="index.html#contacts">Контакты</a></nav>
+</div></header>
+<main>
+<section class="page"><div class="container"><div class="section-head"><h2>Первая настройка</h2><p>Создаёт файл secret.json: ключи в нём зашифрованы кодом администратора. Ключи никуда не отправляются.</p></div>
+<div class="form"><input type="password" id="rq" placeholder="Ключ Requesty" autocomplete="off"><input type="password" id="gh" placeholder="Токен GitHub" autocomplete="off"><input type="password" id="c1" placeholder="Придумайте код (от 12 символов)" autocomplete="new-password"><input type="password" id="c2" placeholder="Повторите код" autocomplete="new-password"><button class="btn btn-bib" id="make">Создать secret.json</button></div>
+<div class="status" id="status" role="status"></div></div></section>
+</main>
+<footer><div class="container footer-inner"><div><strong>СШ Глазовского района</strong><br>Удмуртская Республика</div><a href="admin.html" class="to-top">Для администратора</a></div></footer>
+<script src="js/common.js"></script>
+<script src="js/crypto.js"></script>
+<script src="js/setup.js"></script>
+</body>
+</html>
