@@ -1,6 +1,6 @@
 // НАСТРОЙКИ САЙТА. Секретных ключей здесь НЕ должно быть.
 window.CONFIG = {
-  githubRepo: 'ВАШ_ЛОГИН/ИМЯ_РЕПОЗИТОРИЯ',   // например 'ivanov/sport-school'
+  githubRepo: 'ilaknazev80-boop/corner',   // например 'ivanov/sport-school'
   githubBranch: 'main',
   // Модель Requesty, которая понимает картинки и PDF (название из списка моделей Requesty)
   model: 'openai/gpt-4o-mini',
