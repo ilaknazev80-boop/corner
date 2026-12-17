@@ -348,15 +348,3 @@ td input { padding: 6px 8px; min-width: 60px; }
 td input[type=checkbox] { width: 20px; height: 20px; min-width: 0; }
 .status { margin: 14px 0; color: var(--lamp); white-space: pre-line; }
 .btn:disabled { opacity: .5; cursor: wait; }
-
-/* Настройка рейтинга */
-details.box { border: 1px solid var(--line); border-radius: 16px; padding: 18px 22px; margin: 0 0 30px; background: rgba(255,255,255,.04); }
-details.box summary { cursor: pointer; font-weight: 700; }
-.grp { display: flex; gap: 10px; align-items: center; margin: 10px 0; flex-wrap: wrap; }
-.grp input { width: 110px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--deep); color: var(--snow); font: inherit; }
-.grp .btn { padding: 8px 16px; }
-input.warn { border-color: var(--bib) !important; }
-.wide { width: 100%; max-width: 560px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--deep); color: var(--snow); font: inherit; }
-details.fold { margin: 30px 0; }
-details.fold summary { cursor: pointer; font-family: var(--font-display); font-weight: 700; margin-bottom: 14px; }
-#rows td:nth-child(2) input { min-width: 170px; } #rows td:nth-child(7) input, #rows td:nth-child(8) input, #rows td:nth-child(9) input { min-width: 130px; }
