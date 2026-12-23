@@ -18,7 +18,7 @@ const store = {
   }
 };
 
-const $ = id => document.getElementById(id);
+// $ and esc are defined in js/common.js
 const say = text => {
   if ($('status')) $('status').textContent = text;
 };
