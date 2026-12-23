@@ -335,36 +335,64 @@ async function askGemini(content) {
 
   parts.push({ text: PROMPT });
 
-  const response = await fetch(
-    `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
-    {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'x-goog-api-key': keys.gemini
-      },
-      body: JSON.stringify({
-        contents: [{
-          role: 'user',
-          parts
-        }],
-        generationConfig: {
-          temperature: 0,
-          maxOutputTokens: 8000,
-          responseMimeType: 'application/json'
-        }
-      })
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+  const requestBody = {
+    contents: [{
+      role: 'user',
+      parts
+    }],
+    generationConfig: {
+      temperature: 0,
+      maxOutputTokens: 8000,
+      responseMimeType: 'application/json'
     }
-  );
+  };
 
-  const result = await response.json();
+  let response;
+  let result;
 
-  if (!response.ok) {
-    throw new Error(
-      `Gemini ${response.status}: ${
-        result.error?.message || JSON.stringify(result)
-      }`
-    );
+  // Повторяем только временные ошибки Google (перегрузка/лимиты/сбой сервера).
+  // Экспоненциальная пауза: 1, 2 и 4 секунды.
+  for (let attempt = 0; attempt < 4; attempt++) {
+    try {
+      response = await fetch(url, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-goog-api-key': keys.gemini
+        },
+        body: JSON.stringify(requestBody)
+      });
+    } catch (error) {
+      if (attempt === 3) {
+        throw new Error('Не удалось связаться с Google Gemini API. Проверьте подключение к интернету.');
+      }
+      await new Promise(resolve => setTimeout(resolve, 1000 * (2 ** attempt)));
+      continue;
+    }
+
+    result = await response.json();
+
+    if (response.ok) break;
+
+    const temporary = [408, 429, 500, 502, 503, 504].includes(response.status);
+    if (!temporary || attempt === 3) {
+      throw new Error(
+        `Gemini ${response.status}: ${result.error?.message || JSON.stringify(result)}`
+      );
+    }
+
+    const retryAfter = Number(response.headers.get('Retry-After'));
+    const delay = Number.isFinite(retryAfter) && retryAfter > 0
+      ? Math.min(retryAfter * 1000, 30000)
+      : 1000 * (2 ** attempt);
+
+    say(`Gemini временно перегружен (HTTP ${response.status}). Повторная попытка ${attempt + 2}/4...`);
+    await new Promise(resolve => setTimeout(resolve, delay));
+  }
+
+  if (!response?.ok) {
+    throw new Error('Gemini временно недоступен. Попробуйте ещё раз через минуту.');
   }
 
   const candidate = result.candidates?.[0];
