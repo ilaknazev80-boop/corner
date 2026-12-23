@@ -15,9 +15,11 @@
 9. Откройте `ваш-сайт/admin.html`, введите код и загружайте протоколы.
 
 ## Google Gemini API
-Получите ключ в Google AI Studio: https://aistudio.google.com/apikey.
-В `js/config.js` по умолчанию указана модель `gemini-3.8-flash`. Если в вашем аккаунте она недоступна, укажите модель, доступную в AI Studio.
-После перехода с Requesty обязательно откройте `setup.html`, создайте новый `secret.json` и замените `data/secret.json` в репозитории: старый зашифрованный файл содержит прежнее поле `requesty`.
+Создайте ключ в Google AI Studio: https://aistudio.google.com/api-keys.
+
+Админка отправляет запросы напрямую в `generativelanguage.googleapis.com` через `x-goog-api-key` и `generateContent`. Автоматическое создание заголовков новостей в GitHub Actions использует тот же API.
+В `js/config.js` по умолчанию указана модель `gemini-3.8-flash`. При необходимости укажите другую доступную модель Gemini.
+В GitHub Actions добавьте секрет `GEMINI_API_KEY` для автоматического создания заголовков новостей. Для админки откройте `setup.html`, введите отдельный ключ Gemini API и токен GitHub, затем замените `data/secret.json`.
 
 ## Важно про код
 `data/secret.json` может скачать любой. Ключи в нём зашифрованы, но короткий или простой код можно подобрать.
