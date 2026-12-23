@@ -16,9 +16,9 @@ jobs:
       - run: node scripts/fetch-news.mjs
         env:
           VK_SERVICE_KEY: ${{ secrets.VK_SERVICE_KEY }}
-          REQUESTY_API_KEY: ${{ secrets.REQUESTY_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           VK_GROUP: ${{ vars.VK_GROUP }}
-          AI_MODEL: ${{ vars.AI_MODEL }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
       - run: |
           git config user.name "news-bot"
           git config user.email "news-bot@users.noreply.github.com"
