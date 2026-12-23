@@ -2,6 +2,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 
 const { VK_SERVICE_KEY, GEMINI_API_KEY, VK_GROUP, GEMINI_MODEL } = process.env;
+const AI_MODEL = GEMINI_MODEL;
 if (!VK_SERVICE_KEY || !VK_GROUP) throw new Error('Не заданы VK_SERVICE_KEY и VK_GROUP');
 
 const domain = VK_GROUP.trim().replace(/^https?:\/\/(m\.)?vk\.(com|ru)\//, '').replace(/[/?].*$/, '');
@@ -19,22 +20,43 @@ async function makeTitle(text) {
   const fallback = text.split('\n')[0].slice(0, 80);
   if (!GEMINI_API_KEY) return fallback;
   try {
-    const model = GEMINI_MODEL || 'gemini-3.8-flash';
-    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
-      method: 'POST',
-      headers: { 'x-goog-api-key': GEMINI_API_KEY, 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        contents: [{ role: 'user', parts: [
-          { text: 'Придумай короткий заголовок новости (до 8 слов) по тексту. Только факты из текста. Ответь одним заголовком без кавычек.' },
-          { text: text.slice(0, 3000) }
-        ] }],
-        generationConfig: { temperature: 0.2, maxOutputTokens: 60 }
-      })
-    });
-    const payload = await r.json().catch(() => ({}));
-    if (!r.ok) { console.log('Gemini API', r.status, payload.error?.message || ''); return fallback; }
-    return payload.candidates?.[0]?.content?.parts?.map(p => p.text || '').join(' ').trim() || fallback;
-  } catch (e) { console.log('Gemini API:', e.message); return fallback; }
+    const model = AI_MODEL || 'gemini-3.8-flash';
+    const response = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-goog-api-key': GEMINI_API_KEY
+        },
+        body: JSON.stringify({
+          contents: [{
+            role: 'user',
+            parts: [
+              { text: 'Придумай короткий заголовок новости (до 8 слов) по тексту. Используй только факты из текста. Ответь одним заголовком без кавычек.\\n\\n' + text.slice(0, 3000) }
+            ]
+          }],
+          generationConfig: {
+            temperature: 0.2,
+            maxOutputTokens: 80
+          }
+        })
+      }
+    );
+    const payload = await response.json().catch(() => ({}));
+    if (!response.ok) {
+      console.log('Gemini API', response.status, payload.error?.message || '');
+      return fallback;
+    }
+    const title = payload.candidates?.[0]?.content?.parts
+      ?.map(part => part.text || '')
+      .join(' ')
+      .trim();
+    return title || fallback;
+  } catch (error) {
+    console.log('Gemini API:', error.message);
+    return fallback;
+  }
 }
 
 for (const post of vk.response.items) {
