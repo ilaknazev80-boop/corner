@@ -1,7 +1,8 @@
 // Запускается на GitHub по расписанию: берёт посты группы ВК за 7 дней и пишет data/news.json
 import { readFile, writeFile } from 'node:fs/promises';
 
-const { VK_SERVICE_KEY, REQUESTY_API_KEY, VK_GROUP, AI_MODEL } = process.env;
+const { VK_SERVICE_KEY, GEMINI_API_KEY, VK_GROUP, GEMINI_MODEL } = process.env;
+const AI_MODEL = GEMINI_MODEL;
 if (!VK_SERVICE_KEY || !VK_GROUP) throw new Error('Не заданы VK_SERVICE_KEY и VK_GROUP');
 
 const domain = VK_GROUP.trim().replace(/^https?:\/\/(m\.)?vk\.(com|ru)\//, '').replace(/[/?].*$/, '');
@@ -17,18 +18,45 @@ const items = [];
 
 async function makeTitle(text) {
   const fallback = text.split('\n')[0].slice(0, 80);
-  if (!REQUESTY_API_KEY) return fallback;
+  if (!GEMINI_API_KEY) return fallback;
   try {
-    const r = await fetch('https://router.requesty.ai/v1/chat/completions', {
-      method: 'POST',
-      headers: { Authorization: 'Bearer ' + REQUESTY_API_KEY, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ model: AI_MODEL || 'openai/gpt-4o-mini', max_tokens: 60, messages: [
-        { role: 'system', content: 'Придумай короткий заголовок новости (до 8 слов) по тексту. Только факты из текста. Ответь одним заголовком без кавычек.' },
-        { role: 'user', content: text.slice(0, 3000) }] })
-    });
-    if (!r.ok) { console.log('Requesty', r.status); return fallback; }
-    return (await r.json()).choices[0].message.content.trim() || fallback;
-  } catch (e) { console.log('Requesty:', e.message); return fallback; }
+    const model = AI_MODEL || 'gemini-3.8-flash';
+    const response = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-goog-api-key': GEMINI_API_KEY
+        },
+        body: JSON.stringify({
+          contents: [{
+            role: 'user',
+            parts: [
+              { text: 'Придумай короткий заголовок новости (до 8 слов) по тексту. Используй только факты из текста. Ответь одним заголовком без кавычек.\n\n' + text.slice(0, 3000) }
+            ]
+          }],
+          generationConfig: {
+            temperature: 0.2,
+            maxOutputTokens: 80
+          }
+        })
+      }
+    );
+    const payload = await response.json().catch(() => ({}));
+    if (!response.ok) {
+      console.log('Gemini API', response.status, payload.error?.message || '');
+      return fallback;
+    }
+    const title = payload.candidates?.[0]?.content?.parts
+      ?.map(part => part.text || '')
+      .join(' ')
+      .trim();
+    return title || fallback;
+  } catch (error) {
+    console.log('Gemini API:', error.message);
+    return fallback;
+  }
 }
 
 for (const post of vk.response.items) {

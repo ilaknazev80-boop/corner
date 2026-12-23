@@ -318,14 +318,14 @@ async function askGemini(content) {
     throw new Error('Не найден Gemini API Key. Пересоздайте secret.json.');
   }
 
-  const model = CONFIG.model || 'gemini-2.5-flash';
+  const model = CONFIG.model || 'gemini-3.8-flash';
 
   const parts = [];
 
   if (content.type === 'image' || content.type === 'file') {
     parts.push({
-      inline_data: {
-        mime_type: content.mimeType,
+      inlineData: {
+        mimeType: content.mimeType,
         data: content.data
       }
     });
@@ -336,7 +336,7 @@ async function askGemini(content) {
   parts.push({ text: PROMPT });
 
   const response = await fetch(
-    `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
+    `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
     {
       method: 'POST',
       headers: {
