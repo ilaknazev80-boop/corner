@@ -111,14 +111,15 @@ async function readRating() {
 
   rating = JSON.parse(
     new TextDecoder().decode(
-      unb64(file.content.replace(/
-/g, ''))
+      unb64(file.content.replace(/\n/g, ''))
     )
   );
 
-  if (!Array.isArray(rating.competitions)) {
-    rating.competitions = [];
+  if (!Array.isArray(rating.competitions)) rating.competitions = [];
+  if (!rating.settings || !Array.isArray(rating.settings.points)) {
+    rating.settings = { points: [10, 8, 6, 5, 4, 3, 2, 1] };
   }
+  if ($('points')) $('points').value = rating.settings.points.join(',');
 }
 
 async function saveRating(change, message) {
