@@ -524,7 +524,7 @@ $('publish').onclick = async () => {
     )
     .filter(result => result.surname || result.firstName)
     .map(result => {
-      const placeMatch = String(result.place).match(/\\d+/);
+      const placeMatch = String(result.place).match(/\d+/);
       const placeNumber = placeMatch ? Number(placeMatch[0]) : 0;
       return { ...result, points: placeNumber > 0 ? (pointsScale[placeNumber - 1] || 0) : 0 };
     });
@@ -593,7 +593,7 @@ $('saveSettings').onclick = async () => {
       // Пересчитываем очки во всех сохранённых протоколах по новой шкале.
       for (const competition of data.competitions) {
         for (const result of competition.results || []) {
-          const match = String(result.place || '').match(/\\d+/);
+          const match = String(result.place || '').match(/\d+/);
           const place = match ? Number(match[0]) : 0;
           result.points = place > 0 ? (values[place - 1] || 0) : 0;
         }
