@@ -251,7 +251,7 @@ async function toContent(file) {
 
     text = workbook.SheetNames.map(name =>
       XLSX.utils.sheet_to_csv(workbook.Sheets[name])
-    ).join('\\n');
+    ).join('\n');
 
   } else if (ext === 'docx') {
     if (!window.mammoth) {
@@ -277,7 +277,7 @@ async function toContent(file) {
 
   return {
     type: 'text',
-    text: 'ПРОТОКОЛ:\\n' + text
+    text: 'ПРОТОКОЛ:\n' + text
   };
 }
 
