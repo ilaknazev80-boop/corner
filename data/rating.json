@@ -1,6 +1,45 @@
 {
   "settings": {
-    "points": [10, 8, 6, 5, 4, 3, 2, 1]
+    "points": [
+      10,
+      8,
+      6,
+      5,
+      4,
+      3,
+      2,
+      1
+    ]
   },
-  "competitions": []
+  "competitions": [
+    {
+      "id": "1798114348029",
+      "name": "Открытие лыжного сезона",
+      "date": "2026-12-06",
+      "results": [
+        {
+          "surname": "Измайлов",
+          "firstName": "Ярослав",
+          "patronymic": "",
+          "place": "2",
+          "time": "0:04:16",
+          "distance": "900 м",
+          "team": "СШ Глазовского района",
+          "coach": "",
+          "points": 8
+        },
+        {
+          "surname": "Ворончихин",
+          "firstName": "Дмитрий",
+          "patronymic": "",
+          "place": "3",
+          "time": "0:04:24",
+          "distance": "900 м",
+          "team": "СШ Глазовского района",
+          "coach": "",
+          "points": 6
+        }
+      ]
+    }
+  ]
 }
