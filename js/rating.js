@@ -8,14 +8,14 @@
     return;
   }
 
-  const years = [...new Set(competitions.map(c => String(c.date || '').slice(0, 4)).filter(y => /^\\d{4}$/.test(y)))].sort().reverse();
+  const years = [...new Set(competitions.map(c => String(c.date || '').slice(0, 4)).filter(y => /^\d{4}$/.test(y)))].sort().reverse();
   const selectedYear = new URLSearchParams(location.search).get('year') || 'all';
   const yearOptions = ['all', ...years];
   const visibleCompetitions = selectedYear === 'all'
     ? competitions
     : competitions.filter(c => String(c.date || '').startsWith(selectedYear));
 
-  const normalize = value => String(value || '').toLowerCase().replace(/ё/g, 'е').replace(/\\s+/g, ' ').trim();
+  const normalize = value => String(value || '').toLowerCase().replace(/ё/g, 'е').replace(/\s+/g, ' ').trim();
   const fullName = r => {
     if (r.surname !== undefined || r.firstName !== undefined || r.patronymic !== undefined) {
       return [r.surname, r.firstName, r.patronymic].filter(Boolean).join(' ').trim();
@@ -32,7 +32,7 @@
       if (!key) continue;
       const person = people.get(key) || { name, points: 0, starts: new Set(), medals: [0,0,0] };
       person.starts.add(competition.id);
-      const placeMatch = String(result.place || '').match(/\\d+/);
+      const placeMatch = String(result.place || '').match(/\d+/);
       const place = placeMatch ? Number(placeMatch[0]) : 0;
       const points = Number.isFinite(Number(result.points))
         ? Number(result.points)
@@ -59,7 +59,7 @@
     ${visibleCompetitions.slice().sort((a,b)=>String(b.date).localeCompare(String(a.date))).map(c =>
       `<h3 class="block">${esc(c.name)}</h3><p class="muted">${esc(String(c.date||'').split('-').reverse().join('.'))}</p>`+
       table(['Спортсмен','Дистанция','Место','Время','Очки'],(c.results||[]).map(r=>{
-        const placeMatch=String(r.place||'').match(/\\d+/);
+        const placeMatch=String(r.place||'').match(/\d+/);
         const place=placeMatch?Number(placeMatch[0]):0;
         const pts=Number.isFinite(Number(r.points))?Number(r.points):(place>0?(pointsScale[place-1]||0):0);
         return [fullName(r),r.distance||r.group||'',r.place||'',r.time||'',pts];
