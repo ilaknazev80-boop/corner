@@ -20,13 +20,10 @@
 <div class="form" id="login"><input type="password" id="code" placeholder="Код администратора" autocomplete="current-password"><button class="btn btn-bib" id="enter">Войти</button></div>
 <div id="work" hidden>
 <details class="box" id="settingsBox">
-<summary>Настройка рейтинга: какие годы рождения объединять</summary>
-<p class="muted" style="margin-top:12px">Настраивается один раз. Каждая строка — отдельный рейтинг. Например: 2009 и 2010, затем 2011 и 2012. Менять можно в любой момент: рейтинг на сайте пересчитается сам.</p>
-<div id="groups"></div>
-<button class="btn btn-ghost" id="addGroup" type="button">+ Добавить группу</button>
-<p style="margin-top:18px"><label><input type="checkbox" id="splitGender" checked> Отдельно мальчики и девочки</label></p>
-<p class="muted" style="margin-top:14px">Очки за места (1-е, 2-е, 3-е…), через запятую:</p>
-<input class="wide" id="points">
+<summary>Настройка начисления очков</summary>
+<p class="muted" style="margin-top:12px">Очки за 1-е, 2-е, 3-е и последующие места. Укажите значения через запятую.</p>
+<input class="wide" id="points" value="10,8,6,5,4,3,2,1">
+<p class="muted">По умолчанию: 1-е место — 10 очков, 2-е — 8, 3-е — 6, далее 5, 4, 3, 2 и 1. С 9-го места — 0.</p>
 <p style="margin-top:18px"><button class="btn btn-bib" id="saveSettings" type="button">Сохранить настройки</button></p>
 </details>
 <div class="form"><input type="file" id="file" accept="image/*,.pdf,.xlsx,.xls,.csv,.docx,.txt"><button class="btn btn-bib" id="recognize">Загрузить протокол и найти наших</button><button class="btn btn-ghost" id="logout">Забыть код на этом устройстве</button></div>
@@ -35,7 +32,7 @@
 <div id="preview" hidden>
 <div class="form"><input id="compName" placeholder="Название соревнования"><input id="compDate" type="date" aria-label="Дата соревнования"></div>
 <p class="muted">Проверьте каждую строку по протоколу. Опубликуются только отмеченные. Красная рамка у года — такого года нет ни в одной группе рейтинга.</p>
-<div class="table-wrap"><table><thead><tr><th>✓</th><th>ФИО</th><th>Год рожд.</th><th>Пол</th><th>Место</th><th>Результат</th><th>Дистанция / класс</th><th>Организация</th><th>Тренер</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>✓</th><th>Фамилия</th><th>Имя</th><th>Отчество</th><th>Место</th><th>Время</th><th>Дистанция</th><th>Организация</th><th>Тренер</th></tr></thead><tbody id="rows"></tbody></table></div>
 <button class="btn btn-bib" id="publish">Опубликовать в рейтинг</button></div>
 <div id="list"></div></div></section>
 </main>
