@@ -111,7 +111,8 @@ async function readRating() {
 
   rating = JSON.parse(
     new TextDecoder().decode(
-      unb64(file.content.replace(/\n/g, ''))
+      unb64(file.content.replace(/
+/g, ''))
     )
   );
 
@@ -249,7 +250,8 @@ async function toContent(file) {
 
     text = workbook.SheetNames.map(name =>
       XLSX.utils.sheet_to_csv(workbook.Sheets[name])
-    ).join('\n');
+    ).join('
+');
 
   } else if (ext === 'docx') {
     if (!window.mammoth) {
@@ -275,7 +277,8 @@ async function toContent(file) {
 
   return {
     type: 'text',
-    text: 'ПРОТОКОЛ:\n' + text
+    text: 'ПРОТОКОЛ:
+' + text
   };
 }
 
@@ -466,7 +469,8 @@ const FIELDS = [
 ];
 
 function showPreview(result) {
-  const athletes = result.athletes || [];\n  if ($('points')) $('points').value = (rating.settings?.points || [10,8,6,5,4,3,2,1]).join(',');
+  const athletes = result.athletes || [];
+  if ($('points')) $('points').value = (rating.settings?.points || [10,8,6,5,4,3,2,1]).join(',');
 
   if (!athletes.length) {
     return say('Спортсменов Глазовского района не найдено.');
@@ -505,7 +509,8 @@ function showPreview(result) {
 // ==================================================
 
 $('publish').onclick = async () => {
-  const pointsScale = rating.settings?.points || [10,8,6,5,4,3,2,1];\n  const results = [...$('rows').children]
+  const pointsScale = rating.settings?.points || [10,8,6,5,4,3,2,1];
+  const results = [...$('rows').children]
     .filter(row =>
       row.querySelector('[type=checkbox]').checked
     )
@@ -517,7 +522,12 @@ $('publish').onclick = async () => {
         ])
       )
     )
-    .filter(result => result.surname || result.firstName)\n    .map(result => {\n      const placeMatch = String(result.place).match(/\\d+/);\n      const placeNumber = placeMatch ? Number(placeMatch[0]) : 0;\n      return { ...result, points: placeNumber > 0 ? (pointsScale[placeNumber - 1] || 0) : 0 };\n    });
+    .filter(result => result.surname || result.firstName)
+    .map(result => {
+      const placeMatch = String(result.place).match(/\\d+/);
+      const placeNumber = placeMatch ? Number(placeMatch[0]) : 0;
+      return { ...result, points: placeNumber > 0 ? (pointsScale[placeNumber - 1] || 0) : 0 };
+    });
 
   const name = $('compName').value.trim();
   const date = $('compDate').value;
